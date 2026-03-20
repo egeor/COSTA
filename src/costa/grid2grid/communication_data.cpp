@@ -4,6 +4,10 @@
 #include <complex>
 #include <omp.h>
 
+#ifdef COSMA_WITH_SFC_GEMM
+#include <cosma/bfloat16.hpp>
+#endif
+
 namespace costa {
 // *********************
 //     MESSAGE
@@ -329,5 +333,13 @@ copy_local_blocks(std::vector<message<std::complex<float>>>& from,
 template void
 copy_local_blocks(std::vector<message<std::complex<double>>>& from, 
                   std::vector<message<std::complex<double>>>& to);
+
+#ifdef COSMA_WITH_SFC_GEMM
+template class communication_data<cosma::bfloat16>;
+template class message<cosma::bfloat16>;
+template void
+copy_local_blocks(std::vector<message<cosma::bfloat16>>& from,
+                  std::vector<message<cosma::bfloat16>>& to);
+#endif
 
 } // namespace costa

@@ -4,6 +4,10 @@
 #include <cstdint>
 #include <complex>
 
+#ifdef COSMA_WITH_SFC_GEMM
+#include <cosma/bfloat16.hpp>
+#endif
+
 namespace costa {
 
 template <typename T>
@@ -68,4 +72,11 @@ template <>
 struct mpi_type_wrapper<uint32_t> {
     static MPI_Datatype type() { return MPI_UINT32_T; }
 };
+
+#ifdef COSMA_WITH_SFC_GEMM
+template <>
+struct mpi_type_wrapper<cosma::bfloat16> {
+    static MPI_Datatype type() { return MPI_UINT16_T; }
+};
+#endif
 } // namespace costa

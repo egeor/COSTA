@@ -4,6 +4,10 @@
 #include <assert.h>
 #include <complex>
 
+#ifdef COSMA_WITH_SFC_GEMM
+#include <cosma/bfloat16.hpp>
+#endif
+
 namespace costa {
 
 comm_volume communication_volume(assigned_grid2D& g_init,
@@ -374,5 +378,32 @@ template void transform<std::complex<double>>(
                                const char* trans,
                                const std::complex<double>* alpha, const std::complex<double>* beta,
                                MPI_Comm comm);
+
+#ifdef COSMA_WITH_SFC_GEMM
+
+template void transform<cosma::bfloat16>(
+    grid_layout<cosma::bfloat16> &initial_layout,
+    grid_layout<cosma::bfloat16> &final_layout,
+    MPI_Comm comm);
+
+template void transform<cosma::bfloat16>(
+    grid_layout<cosma::bfloat16> &initial_layout,
+    grid_layout<cosma::bfloat16> &final_layout,
+    const char trans,
+    const cosma::bfloat16 alpha, const cosma::bfloat16 beta,
+    MPI_Comm comm);
+
+template void transform<cosma::bfloat16>(
+    std::vector<layout_ref<cosma::bfloat16>>& initial_layouts,
+    std::vector<layout_ref<cosma::bfloat16>>& final_layouts,
+    MPI_Comm comm);
+
+template void transform<cosma::bfloat16>(
+    std::vector<layout_ref<cosma::bfloat16>>& initial_layouts,
+    std::vector<layout_ref<cosma::bfloat16>>& final_layouts,
+    const char* trans,
+    const cosma::bfloat16* alpha, const cosma::bfloat16* beta,
+    MPI_Comm comm);
+#endif
 
 } // namespace costa

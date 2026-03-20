@@ -1,6 +1,9 @@
 #include <costa/grid2grid/block.hpp>
 
 #include <complex>
+#ifdef COSMA_WITH_SFC_GEMM
+#include <cosma/bfloat16.hpp>
+#endif
 
 namespace costa {
 int conjugate_f(int el) {
@@ -22,6 +25,12 @@ std::complex<float> conjugate_f(std::complex<float> el) {
 std::complex<double> conjugate_f(std::complex<double> el) {
     return std::conj(el); 
 }
+
+#ifdef COSMA_WITH_SFC_GEMM
+cosma::bfloat16 conjugate_f(cosma::bfloat16 el) {
+    return el;
+}
+#endif
 
 block_coordinates::block_coordinates(int r, int c)
     : row(r)
@@ -360,5 +369,10 @@ template class local_blocks<double>;
 template class local_blocks<std::complex<double>>;
 template class local_blocks<float>;
 template class local_blocks<std::complex<float>>;
+
+#ifdef COSMA_WITH_SFC_GEMM
+template struct block<cosma::bfloat16>;
+template class local_blocks<cosma::bfloat16>;
+#endif
 
 } // end namespace costa

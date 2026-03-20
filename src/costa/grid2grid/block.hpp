@@ -8,6 +8,10 @@
 #include <memory>
 #include <vector>
 
+#ifdef COSMA_WITH_SFC_GEMM
+#include <cosma/bfloat16.hpp>
+#endif
+
 namespace costa {
 
 int conjugate_f(int el);
@@ -19,6 +23,10 @@ float conjugate_f(float el);
 std::complex<float> conjugate_f(std::complex<float> el);
 
 std::complex<double> conjugate_f(std::complex<double> el);
+
+#ifdef COSMA_WITH_SFC_GEMM
+cosma::bfloat16 conjugate_f(cosma::bfloat16 el);
+#endif
 
 struct block_coordinates {
     int row = 0;
